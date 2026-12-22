@@ -29,7 +29,10 @@ export default function MessageWidget() {
         return (
                 <div ref={ref} className="message-widget">
                         {/* раскрывающийся блок */}
-                        <div className={`message-widget-menu ${open ? "message-widget-menu-open" : ""}`}>
+                        <div
+                                inert={!open || undefined}
+                                className={`message-widget-menu ${open ? "message-widget-menu-open" : ""}`}
+                        >
                                 <div className="message-widget-label">
                                         <span>İLETİŞİM</span>
                                 </div>
@@ -65,9 +68,10 @@ export default function MessageWidget() {
 
                         {/* основная кнопка */}
                         <button
+                                type="button"
                                 onClick={() => setOpen((v) => !v)}
                                 className="message-widget-button"
-                                aria-label="Toggle contact menu"
+                                aria-label="İletişim menüsü"
                                 aria-expanded={open}
                         >
                                 <svg

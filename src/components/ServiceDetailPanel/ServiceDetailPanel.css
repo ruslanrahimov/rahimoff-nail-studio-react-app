@@ -1,55 +1,74 @@
-/* Masaüstünde ortalanmış pencere, mobilde alttan açılan sheet — aynı işaretleme, medya sorgusuyla konum değişir */
+/* Masaüstünde ortalanmış pencere, mobilde alttan açılan sheet — yerel <dialog> öğesiyle */
 
-.service-detail-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(46, 46, 46, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.service-detail-backdrop.entered {
-  opacity: 1;
-}
-
-.service-detail-panel {
+dialog.service-detail-panel {
+  margin: auto;
+  padding: 0;
+  border: none;
   background: #fcfbf7;
-  width: 720px;
-  max-width: 100%;
-  max-height: 100%;
-  display: flex;
-  flex-direction: column;
+  color: #2e2e2e;
+  width: min(720px, calc(100vw - 80px));
+  max-width: none;
+  max-height: calc(100dvh - 80px);
   overflow: hidden;
   border-radius: 18px;
-  transform: translateY(16px) scale(0.98);
-  opacity: 0;
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
 }
 
-.service-detail-backdrop.entered .service-detail-panel {
-  transform: translateY(0) scale(1);
-  opacity: 1;
+dialog.service-detail-panel[open] {
+  display: flex;
+  flex-direction: column;
+  animation: detailPanelEnter 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+dialog.service-detail-panel:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.service-detail-panel::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(46, 46, 46, 0.5);
+  animation: detailBackdropEnter 0.25s ease;
+}
+
+@keyframes detailBackdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes detailPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @media (max-width: 640px) {
-  .service-detail-backdrop {
-    align-items: flex-end;
-    padding: 0;
+  dialog.service-detail-panel {
+    margin: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    border-radius: 20px 20px 0 0;
   }
 
-  .service-detail-panel {
-    width: 100%;
-    max-height: 88vh;
-    border-radius: 20px 20px 0 0;
+  dialog.service-detail-panel[open] {
+    animation-name: detailSheetEnter;
+  }
+}
+
+@keyframes detailSheetEnter {
+  from {
     transform: translateY(100%);
   }
-
-  .service-detail-backdrop.entered .service-detail-panel {
+  to {
     transform: translateY(0);
   }
 }
@@ -283,29 +302,24 @@
 .service-detail-footer-price {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 3px;
   flex: 1;
   min-width: 0;
 }
 
-.service-detail-price-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
+.service-detail-price-value {
   font-family: "Manrope", sans-serif;
-  font-size: 14.5px;
+  font-size: 20px;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: #6c2521;
-  text-decoration: none;
+  line-height: 1.25;
+  white-space: nowrap;
 }
 
-.service-detail-price-link svg {
-  transition: transform 0.25s ease;
-}
-
-.service-detail-price-link:hover svg {
-  transform: translateX(4px);
+.service-detail-price-value--text {
+  font-size: 14px;
+  white-space: normal;
 }
 
 .service-detail-book-btn {
@@ -332,9 +346,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-detail-backdrop,
-  .service-detail-panel,
+  dialog.service-detail-panel[open],
+  dialog.service-detail-panel::backdrop,
   .service-detail-book-btn {
+    animation: none;
     transition: none;
   }
 }

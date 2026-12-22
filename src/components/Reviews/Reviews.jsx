@@ -141,9 +141,10 @@ const Reviews = () => {
                                         </a>
                                         <div className="reviews-navigation">
                                                 <button
+                                                        type="button"
                                                         onClick={handlePrevPage}
                                                         className="nav-button"
-                                                        aria-label="Previous reviews"
+                                                        aria-label="Önceki yorumlar"
                                                 >
                                                         <svg
                                                                 viewBox="0 0 24 24"
@@ -162,9 +163,10 @@ const Reviews = () => {
                                                         {currentPage + 1} / {totalPages}
                                                 </span>
                                                 <button
+                                                        type="button"
                                                         onClick={handleNextPage}
                                                         className="nav-button"
-                                                        aria-label="Next reviews"
+                                                        aria-label="Sonraki yorumlar"
                                                 >
                                                         <svg
                                                                 viewBox="0 0 24 24"

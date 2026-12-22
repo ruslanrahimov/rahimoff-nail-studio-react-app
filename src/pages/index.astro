@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Home from "../islands/Home.jsx";
 import { seo } from "../data/seo.js";
+import { faqData } from "../data/faq.js";
 import { formatDate, getPublishedPosts, readingTime } from "../lib/blog";
 
 // Latest posts for the home page block (serializable props for the React island).
@@ -22,8 +23,23 @@ const posts = await Promise.all(
     };
   }),
 );
+
+const faqJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqData.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  },
+];
 ---
 
-<BaseLayout {...seo.home} path="/">
+<BaseLayout {...seo.home} path="/" jsonLd={faqJsonLd}>
   <Home client:load pathname="/" posts={posts} />
 </BaseLayout>

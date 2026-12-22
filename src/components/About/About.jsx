@@ -95,7 +95,7 @@ const About = () => {
           <div className="about-visual-section">
             <div className="about-quote-wrapper">
               <div className="about-decor-circle"></div>
-              <div className="quote-mark">"</div>
+              <div className="quote-mark">&ldquo;</div>
               <p className="about-quote">
                 Güzellik detaylarda gizlidir ve biz her detaya özen gösteririz
               </p>
@@ -126,8 +126,8 @@ const About = () => {
                 <h3 className="text-block-title">Yaklaşımımız</h3>
                 <p className="text-block-paragraph">
                   Güncel teknikleri takip ediyor, hijyene büyük önem veriyor ve her işlemde steril
-                  ekipman kullanıyoruz. Deneyimli ekibimiz, sade ve huzurlu ortamımızda sizi en iyi
-                  şekilde ağırlamak için burada.
+                  ekipman kullanıyoruz. Deneyimli ekibimiz, sade ve huzurlu ortamımızda sizi özenle
+                  ağırlamak için burada.
                 </p>
               </div>
             </div>
@@ -149,7 +149,7 @@ const About = () => {
         {/* Stats Section */}
         <div ref={statsRef} className="about-stats">
           <div className="stat-item">
-            <div className="stat-number">5+</div>
+            <div className="stat-number">8+</div>
             <div className="stat-label">Yıllık Deneyim</div>
           </div>
           <div className="stat-divider"></div>

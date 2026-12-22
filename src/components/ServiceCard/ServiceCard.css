@@ -65,10 +65,9 @@
   justify-content: space-between;
   gap: 12px;
   min-height: 48px;
-  padding: 0 2px;
+  padding: 6px 2px;
   border-top: 1px solid #ebe5d6;
   border-bottom: 1px solid #ebe5d6;
-  text-decoration: none;
   font-family: "Manrope", sans-serif;
 }
 
@@ -78,24 +77,20 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #8a7b6a;
+  flex-shrink: 0;
 }
 
-.service-card-price-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14.5px;
+.service-card-price-value {
+  font-size: 18px;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: #6c2521;
+  text-align: right;
+  line-height: 1.25;
 }
 
-.service-card-price-cta svg {
-  transition: transform 0.25s ease;
-}
-
-.service-card-price-row:hover .service-card-price-cta svg,
-.service-card-price-row:focus-visible .service-card-price-cta svg {
-  transform: translateX(4px);
+.service-card-price-value--text {
+  font-size: 13.5px;
 }
 
 .service-card-price-row + .service-card-buttons {
@@ -104,11 +99,15 @@
 
 @media (max-width: 640px) {
   .service-card-price-row {
-    min-height: 54px;
+    min-height: 52px;
   }
 
-  .service-card-price-cta {
-    font-size: 16px;
+  .service-card-price-value {
+    font-size: 19px;
+  }
+
+  .service-card-price-value--text {
+    font-size: 14px;
   }
 }
 
@@ -156,8 +155,7 @@
 @media (prefers-reduced-motion: reduce) {
   .service-card,
   .service-card-book-btn,
-  .service-card-detail-btn,
-  .service-card-price-cta svg {
+  .service-card-detail-btn {
     transition: none;
   }
 }

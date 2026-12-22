@@ -1,3 +1,5 @@
 .main-content {
   overflow: hidden;
+  /* clip keeps the same visual clipping without creating a scroll container (keeps position: sticky working) */
+  overflow: clip;
 }

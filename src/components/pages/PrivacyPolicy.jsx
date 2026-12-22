@@ -121,9 +121,9 @@ const PrivacyPolicy = () => {
       title: "İletişim Bilgileri",
       subtitle: "Aşağıdaki iletişim kanallarından bize ulaşabilirsiniz:",
       items: [
-        "Adres: Atatürk Mah. Ertuğrul Gazi Sk. Metropol İstanbul Sitesi A1 Blok Kat 4, 34758",
+        "Adres: İstiklal Mah. 101. Cd. No:90/4, Merkez / Isparta",
         "Telefon: +90 506 055 21 37",
-        "E-posta: info@rahimoff.com",
+        "E-posta: rahimoff.tm@gmail.com",
       ],
     },
   ];

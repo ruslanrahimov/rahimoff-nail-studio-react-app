@@ -206,25 +206,39 @@ const MasterPage = () => {
         </div>
 
         {/* PRICE LIST */}
-        <MasterPriceListTabs masterId={master.id} />
+        <MasterPriceListTabs masterId={master.id} masterName={master.name} />
 
         {/* GALLERY SECTION */}
-        <div ref={galleryRef} className="master-gallery-section">
-          <h2 className="master-section-title">Çalışmalar</h2>
-          <div className="master-gallery-grid">
-            {/* Featured first image */}
-            <div className="master-gallery-item featured">
-              <img src={master.gallery[0]} alt="" className="master-gallery-image" />
-            </div>
-
-            {/* Other images */}
-            {master.gallery.slice(1).map((img, i) => (
-              <div key={i} className="master-gallery-item">
-                <img src={img} alt="" className="master-gallery-image" />
+        {master.gallery?.length > 0 && (
+          <div ref={galleryRef} className="master-gallery-section">
+            <h2 className="master-section-title">Çalışmalar</h2>
+            <div className="master-gallery-grid">
+              {/* Featured first image */}
+              <div className="master-gallery-item featured">
+                <img
+                  src={master.gallery[0]}
+                  alt={`${master.name} çalışması 1`}
+                  loading="lazy"
+                  decoding="async"
+                  className="master-gallery-image"
+                />
               </div>
-            ))}
+
+              {/* Other images */}
+              {master.gallery.slice(1).map((img, i) => (
+                <div key={i} className="master-gallery-item">
+                  <img
+                    src={img}
+                    alt={`${master.name} çalışması ${i + 2}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="master-gallery-image"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

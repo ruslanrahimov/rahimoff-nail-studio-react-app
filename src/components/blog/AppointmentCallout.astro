@@ -1,0 +1,58 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  ctaLabel?: string;
+  href?: string;
+  id?: string;
+  compact?: boolean;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  ctaLabel = "Randevu Al",
+  href = import.meta.env.PUBLIC_WP_CHAT_LINK,
+  id = "randevu",
+  compact = false,
+} = Astro.props;
+---
+
+<aside
+  id={id}
+  class:list={[
+    "blog-callout bg-brand-ivory border border-brand-border rounded-[2px] flex flex-col md:flex-row md:items-center md:justify-between gap-6",
+    compact ? "p-6 md:p-8" : "p-6 md:p-12",
+  ]}
+>
+  <div class:list={["flex flex-col gap-1", compact ? "max-w-lg" : "max-w-xl"]}>
+    <span class="font-ui text-[12px] font-semibold uppercase leading-[14px] tracking-[1.8px] text-brand-accent">
+      {eyebrow}
+    </span>
+    <h2
+      class:list={[
+        "font-editorial font-medium text-studio-ink",
+        compact
+          ? "text-[26px] leading-[32px]"
+          : "text-[28px] leading-[34px] md:text-[36px] md:leading-[42px] md:tracking-[-0.25px]",
+      ]}
+    >
+      {title}
+    </h2>
+    <p class="font-ui text-[14px] leading-[22px] text-studio-muted">
+      {description}
+    </p>
+  </div>
+  <div class="shrink-0">
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex w-full md:w-auto min-h-[48px] items-center justify-center bg-brand-accent px-8 py-3 rounded-[2px] font-ui text-[12px] font-medium uppercase leading-[16px] tracking-[1.2px] text-on-brand-accent transition-colors duration-200 hover:bg-studio-primary"
+    >
+      {ctaLabel}
+    </a>
+  </div>
+</aside>

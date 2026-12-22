@@ -13,51 +13,58 @@ const HeroMasters = () => {
   useEffect(() => {
     if (!heroRef.current) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ease = "power3.out";
       const tl = gsap.timeline({ defaults: { ease } });
 
       tl.fromTo(
         imageRef.current,
-        { opacity: 0, scale: 1.04 },
-        { opacity: 1, scale: 1, duration: 1.2 }
+        { scale: 1.04 },
+        { scale: 1, duration: 1.1 }
       )
         .fromTo(
           ".hero-m-coupon",
-          { opacity: 0, y: 24 },
-          { opacity: 1, y: 0, duration: 0.7 },
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.6 },
           "-=0.8"
         )
         .fromTo(
-          [".hero-m-label", ".hero-m-title", ".hero-m-desc"],
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.6, stagger: 0.12 },
+          [".hero-m-label", ".hero-m-desc"],
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 },
           "-=0.5"
         )
         .fromTo(
           ".hero-m-actions > *",
-          { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 },
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.45, stagger: 0.08 },
           "-=0.3"
         )
         .fromTo(
           ".hero-m-stats",
           { opacity: 0 },
-          { opacity: 1, duration: 0.5 },
+          { opacity: 1, duration: 0.45 },
           "-=0.2"
         );
     }, heroRef);
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
     <section ref={heroRef} className="hero-masters">
       <div className="hero-m-image-col">
-        <div
+        <img
           ref={imageRef}
+          src={`${baseUrl}discount-cover.webp`}
+          alt="Rahimoff Nail Studio manikür ve tırnak tasarımı"
+          width="1200"
+          height="1500"
+          fetchPriority="high"
+          decoding="async"
           className="hero-m-image"
-          style={{ backgroundImage: `url(${baseUrl}discount-cover.webp)` }}
         />
       </div>
 
@@ -108,7 +115,7 @@ const HeroMasters = () => {
           </Link>
         </div>
 
-        <ul className="hero-m-stats" aria-label="Studio öne çıkanları">
+        <ul className="hero-m-stats" role="list" aria-label="Stüdyo öne çıkanları">
           <li>
             <strong>8+</strong> yıl tecrübe
           </li>

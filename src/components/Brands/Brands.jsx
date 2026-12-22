@@ -13,19 +13,20 @@ const Brands = () => {
   const duplicatedBrands = [...brandsData, ...brandsData, ...brandsData];
 
   useEffect(() => {
-    let ticking = false;
-    let speedMultiplier = -50; // Default speed
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Get responsive speed multiplier based on screen width
+    let ticking = false;
+    let isVisible = false;
+    let speedMultiplier = -50;
+
     const updateSpeedMultiplier = () => {
       const width = window.innerWidth;
-      if (width <= 480) speedMultiplier = -120; // Mobile: much faster to show more brands
-      else if (width <= 768) speedMultiplier = -85; // Tablet: faster
-      else if (width <= 1024) speedMultiplier = -65; // Small desktop: slightly faster
-      else speedMultiplier = -50; // Desktop: default speed
+      if (width <= 480) speedMultiplier = -120;
+      else if (width <= 768) speedMultiplier = -85;
+      else if (width <= 1024) speedMultiplier = -65;
+      else speedMultiplier = -50;
     };
 
-    // Initialize speed multiplier
     updateSpeedMultiplier();
 
     const updateScrollProgress = () => {
@@ -35,7 +36,6 @@ const Brands = () => {
       const windowHeight = window.innerHeight;
       const elementHeight = rect.height;
 
-      // Calculate scroll progress when element is in viewport
       const startScroll = rect.top - windowHeight;
       const totalScroll = windowHeight + elementHeight;
       const currentScroll = -startScroll;
@@ -44,51 +44,71 @@ const Brands = () => {
       scrollProgressRef.current = progress;
     };
 
-    const handleScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        updateScrollProgress();
-        requestAnimationFrame(() => {
-          ticking = false;
-        });
-      }
-    };
-
-    // Smooth animation loop using RAF
     const animate = () => {
-      if (!trackRef.current) {
-        rafRef.current = requestAnimationFrame(animate);
+      if (!isVisible) {
+        rafRef.current = null;
         return;
       }
+      if (trackRef.current) {
+        const targetTransform = scrollProgressRef.current * speedMultiplier;
+        const delta = targetTransform - currentTransformRef.current;
+        currentTransformRef.current += delta * 0.08;
+        trackRef.current.style.transform = `translateX(${currentTransformRef.current}%)`;
 
-      // Smooth interpolation with easing - responsive speed
-      const targetTransform = scrollProgressRef.current * speedMultiplier;
-      const smoothingFactor = 0.08; // Lower = smoother but slower
-      currentTransformRef.current += (targetTransform - currentTransformRef.current) * smoothingFactor;
-
-      // Apply transform directly to avoid React re-renders
-      trackRef.current.style.transform = `translateX(${currentTransformRef.current}%)`;
-
-      rafRef.current = requestAnimationFrame(animate);
+        if (Math.abs(delta) > 0.01) {
+          rafRef.current = requestAnimationFrame(animate);
+        } else {
+          rafRef.current = null;
+        }
+      } else {
+        rafRef.current = null;
+      }
     };
 
-    // Start animation loop
-    rafRef.current = requestAnimationFrame(animate);
+    const scheduleAnimate = () => {
+      if (isVisible && !rafRef.current) {
+        rafRef.current = requestAnimationFrame(animate);
+      }
+    };
 
-    // Attach scroll listener with passive flag for better performance
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    const handleScroll = () => {
+      if (!isVisible || ticking) return;
+      ticking = true;
+      updateScrollProgress();
+      scheduleAnimate();
+      requestAnimationFrame(() => {
+        ticking = false;
+      });
+    };
 
-    // Update speed on resize
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          updateScrollProgress();
+          scheduleAnimate();
+        }
+      },
+      { rootMargin: "150px 0px" }
+    );
+
+    if (containerRef.current) io.observe(containerRef.current);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
     const handleResize = () => {
       updateSpeedMultiplier();
+      if (isVisible) {
+        updateScrollProgress();
+        scheduleAnimate();
+      }
     };
-    window.addEventListener('resize', handleResize, { passive: true });
-
-    handleScroll(); // Initial call
+    window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
+      io.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
       }

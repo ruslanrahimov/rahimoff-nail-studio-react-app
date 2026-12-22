@@ -52,7 +52,7 @@ const Navbar = ({ showBlog = false }) => {
         return (
                 <>
                         {/* Desktop Navbar */}
-                        <nav className={`fixed top-0 left-0 right-0 w-full h-[54px] bg-[#7B2D3E] z-50 max-lg:hidden border-b transition-colors duration-300 ${isScrolled ? "border-[#e8ddd0]" : "border-transparent"}`}>
+                        <nav aria-label="Ana menü" className={`fixed top-0 left-0 right-0 w-full h-[54px] bg-[#7B2D3E] z-50 max-lg:hidden border-b transition-colors duration-300 ${isScrolled ? "border-[#e8ddd0]" : "border-transparent"}`}>
                                 <div className="max-w-[1400px] mx-auto h-full px-6 flex items-center justify-between gap-6">
                                         <ul className="flex items-center gap-6">
                                                 {links.map((link, index) => (
@@ -115,7 +115,7 @@ const Navbar = ({ showBlog = false }) => {
                         </nav>
 
                         {/* Mobile Navbar */}
-                        <nav className="fixed top-0 left-0 right-0 w-full h-[54px] bg-[#7B2D3E] z-50 lg:hidden">
+                        <nav aria-label="Mobil menü" className="fixed top-0 left-0 right-0 w-full h-[54px] bg-[#7B2D3E] z-50 lg:hidden">
                                 <div className="h-full px-5 flex items-center justify-between">
                                         <NavLink to="/">
                                                 <img
@@ -126,9 +126,11 @@ const Navbar = ({ showBlog = false }) => {
                                         </NavLink>
 
                                         <button
+                                                type="button"
                                                 onClick={() => setIsMenuOpen(true)}
                                                 className="w-8 h-8 flex flex-col justify-center items-center gap-[5px]"
-                                                aria-label="Open menu"
+                                                aria-label="Menüyü aç"
+                                                aria-expanded={isMenuOpen}
                                         >
                                                 <span className="w-5 h-[2px] bg-[#e8ddd0]"></span>
                                                 <span className="w-5 h-[2px] bg-[#e8ddd0]"></span>
@@ -151,9 +153,10 @@ const Navbar = ({ showBlog = false }) => {
                                                         </NavLink>
 
                                                         <button
+                                                                type="button"
                                                                 onClick={() => setIsMenuOpen(false)}
                                                                 className="w-8 h-8 flex items-center justify-center text-[#e8ddd0] text-2xl"
-                                                                aria-label="Close menu"
+                                                                aria-label="Menüyü kapat"
                                                         >
                                                                 ×
                                                         </button>

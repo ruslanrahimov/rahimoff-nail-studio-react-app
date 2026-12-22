@@ -1,10 +1,13 @@
 import DurationBadge from "./../DurationBadge.jsx";
+import { formatPrice, isNumericPrice } from "../../utils/formatPrice.js";
 import "./ServiceCard.css";
 
 const FONT = { fontFamily: "Manrope, sans-serif" };
 
-const ServiceCard = ({ service, categoryLabel, categoryImage, getBookHref, getPriceHref, onOpenDetail }) => {
-	const { name, description, duration, details, photo } = service;
+const ServiceCard = ({ service, categoryLabel, categoryImage, getBookHref, onOpenDetail }) => {
+	const { name, description, price, duration, details, photo } = service;
+	const priceText = formatPrice(price);
+	const numericPrice = isNumericPrice(price);
 	const hasDetails = Boolean(details);
 	const photoSrc = photo || categoryImage;
 
@@ -43,20 +46,16 @@ const ServiceCard = ({ service, categoryLabel, categoryImage, getBookHref, getPr
 					</div>
 				)}
 
-				<a
-					href={getPriceHref(service)}
-					target="_blank"
-					rel="noopener noreferrer"
-					className="service-card-price-row"
-				>
-					<span className="service-card-price-label">Fiyat</span>
-					<span className="service-card-price-cta">
-						Bilgi alın
-						<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-							<path d="M3 8h10M9 4l4 4-4 4" />
-						</svg>
-					</span>
-				</a>
+				{priceText && (
+					<div className="service-card-price-row">
+						<span className="service-card-price-label">Fiyat</span>
+						<span
+							className={`service-card-price-value${numericPrice ? "" : " service-card-price-value--text"}`}
+						>
+							{priceText}
+						</span>
+					</div>
+				)}
 
 				<div className="service-card-buttons">
 					<a

@@ -5,14 +5,31 @@ import { formatDate, readingTime, type BlogPost } from "../../lib/blog";
 interface Props {
   post: BlogPost;
   featured?: boolean;
+  showDescription?: boolean;
+  headingTag?: "h2" | "h3";
+  filterable?: boolean;
 }
 
-const { post, featured = false } = Astro.props;
+const {
+  post,
+  featured = false,
+  showDescription = true,
+  headingTag,
+  filterable = false,
+} = Astro.props;
+
 const { title, description, pubDate, cover, coverAlt, tags } = post.data;
 const minutes = readingTime(post.body);
+const Heading = headingTag ?? (featured ? "h2" : "h3");
+const tagKeys = tags.map((t) => t.toLocaleLowerCase("tr-TR")).join("|");
+const formattedDate = formatDate(pubDate);
 ---
 
-<article class:list={["blog-card", { "blog-card--featured": featured }]}>
+<article
+  class:list={["blog-card group", { "blog-card--featured": featured }]}
+  data-blog-item={filterable ? "" : undefined}
+  data-tags={filterable ? tagKeys : undefined}
+>
   <a href={`/blog/${post.id}`} class="blog-card-link">
     {
       cover && (
@@ -20,55 +37,318 @@ const minutes = readingTime(post.body);
           <Image
             src={cover}
             alt={coverAlt ?? title}
-            widths={featured ? [600, 900, 1200] : [360, 600, 900]}
-            sizes={featured ? "(min-width: 900px) 55vw, 100vw" : "(min-width: 1024px) 340px, (min-width: 640px) 45vw, 100vw"}
+            widths={featured ? [480, 760, 1100] : [360, 600, 900]}
+            sizes={
+              featured
+                ? "(min-width: 1024px) 640px, 100vw"
+                : "(min-width: 1024px) 540px, (min-width: 768px) 46vw, 100vw"
+            }
             loading={featured ? "eager" : "lazy"}
+            decoding={featured ? "sync" : "async"}
           />
         </div>
       )
     }
     <div class="blog-card-body">
-      {tags.length > 0 && <p class="blog-card-tags">{tags.join(" · ")}</p>}
-      <h2 class="blog-card-title">{title}</h2>
-      <p class="blog-card-desc">{description}</p>
-      <p class="blog-card-meta">
-        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-        <span aria-hidden="true">·</span>
-        <span>{minutes} dk okuma</span>
-      </p>
-      <span class="blog-card-more">Devamını oku <span aria-hidden="true">→</span></span>
+      {
+        featured ? (
+          <>
+            <div class="blog-card-content">
+              <div class="blog-card-eyebrow-row">
+                <span class="blog-card-eyebrow">Öne Çıkan Yazı</span>
+                <span aria-hidden="true" class="blog-card-sep">·</span>
+                <span class="blog-card-meta-text tabular-nums">{minutes} dk okuma</span>
+              </div>
+              <Heading class="blog-card-title">{title}</Heading>
+              {showDescription && <p class="blog-card-desc">{description}</p>}
+            </div>
+            <div class="blog-card-footer">
+              <time datetime={pubDate.toISOString()} class="blog-card-meta-text tabular-nums">
+                {formattedDate}
+              </time>
+              <span class="blog-card-more">
+                Devamını Oku
+                <svg
+                  viewBox="0 0 16 16"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </span>
+            </div>
+          </>
+        ) : (
+          <>
+            <div class="blog-card-top">
+              {tags.length > 0 && <span class="blog-card-eyebrow">{tags.join(" · ")}</span>}
+              <time datetime={pubDate.toISOString()} class="blog-card-meta-text tabular-nums">
+                {formattedDate} · {minutes} dk
+              </time>
+            </div>
+            <Heading class="blog-card-title">{title}</Heading>
+            {showDescription && <p class="blog-card-desc">{description}</p>}
+            <span class="blog-card-more blog-card-more--grid">
+              Devamını Oku
+              <svg
+                viewBox="0 0 16 16"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </span>
+          </>
+        )
+      }
     </div>
   </a>
 </article>
 
-<style is:global>
+<style>
   .blog-card {
     background: #fff;
     border: 1px solid #e6e0d0;
-    transition: border-color 0.3s ease;
+    border-radius: 2px;
+    overflow: hidden;
+    height: 100%;
+    transition: border-color 200ms ease-out;
   }
-  .blog-card:hover { border-color: #d8c9a8; }
-  .blog-card-link { display: flex; height: 100%; flex-direction: column; text-decoration: none; color: inherit; }
-  .blog-card-media { overflow: hidden; background: #f2ede1; aspect-ratio: 4 / 3; }
-  .blog-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-  .blog-card:hover .blog-card-media img { transform: scale(1.03); }
-  .blog-card-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 22px; font-family: "Manrope", sans-serif; }
-  .blog-card-tags { margin: 0; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #8a7b6a; }
-  .blog-card-title { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 1.7rem; font-weight: 500; line-height: 1.2; color: #2e2e2e; }
-  .blog-card-desc { margin: 0; font-size: 14px; line-height: 1.65; color: #5a5a58; }
-  .blog-card-meta { margin: 0; display: flex; gap: 8px; font-size: 12px; color: #8a7b6a; }
-  .blog-card-more { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 500; color: #6c2521; }
 
-  .blog-card--featured .blog-card-link { flex-direction: row; }
-  .blog-card--featured .blog-card-media { flex: 0 0 55%; aspect-ratio: auto; min-height: 360px; }
-  .blog-card--featured .blog-card-body { justify-content: center; padding: 40px; }
-  .blog-card--featured .blog-card-title { font-size: 2.4rem; }
-  .blog-card--featured .blog-card-desc { font-size: 15.5px; }
+  .blog-card[hidden] {
+    display: none;
+  }
 
-  @media (max-width: 899px) {
-    .blog-card--featured .blog-card-link { flex-direction: column; }
-    .blog-card--featured .blog-card-media { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
-    .blog-card--featured .blog-card-body { padding: 22px; }
-    .blog-card--featured .blog-card-title { font-size: 1.9rem; }
+  .blog-card:hover,
+  .blog-card:focus-within {
+    border-color: #d8c9a8;
+  }
+
+  .blog-card--featured {
+    background: #fcfbf7;
+    height: auto;
+  }
+
+  .blog-card-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .blog-card-link:focus-visible {
+    outline: 2px solid #6c2521;
+    outline-offset: -2px;
+  }
+
+  .blog-card-media {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    overflow: hidden;
+    background: #f0eeea;
+    flex-shrink: 0;
+  }
+
+  .blog-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 350ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .blog-card:hover .blog-card-media img {
+    transform: scale(1.03);
+  }
+
+  .blog-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .blog-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .blog-card-eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .blog-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+
+  .blog-card-eyebrow {
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #6c2521;
+  }
+
+  .blog-card-sep,
+  .blog-card-meta-text {
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #544244;
+  }
+
+  .blog-card-title {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 32px;
+    color: #1b1c1a;
+    transition: color 200ms ease-out;
+  }
+
+  .blog-card:hover .blog-card-title {
+    color: #6c2521;
+  }
+
+  .blog-card-desc {
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #544244;
+  }
+
+  .blog-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e6e0d0;
+  }
+
+  .blog-card-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #6c2521;
+  }
+
+  .blog-card-more svg {
+    transition: transform 200ms ease-out;
+  }
+
+  .blog-card:hover .blog-card-more svg {
+    transform: translateX(3px);
+  }
+
+  .blog-card-more--grid {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  /* Featured layout */
+  .blog-card--featured .blog-card-body {
+    gap: 16px;
+    justify-content: space-between;
+  }
+
+  .blog-card--featured .blog-card-title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  @media (min-width: 768px) {
+    .blog-card-body {
+      padding: 24px;
+      gap: 10px;
+    }
+
+    .blog-card-more--grid {
+      padding-top: 16px;
+    }
+
+    .blog-card--featured .blog-card-body {
+      padding: 32px;
+      gap: 24px;
+    }
+
+    .blog-card--featured .blog-card-title {
+      font-size: 36px;
+      line-height: 42px;
+      letter-spacing: -0.25px;
+    }
+
+    .blog-card--featured .blog-card-footer {
+      padding-top: 16px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .blog-card--featured .blog-card-link {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .blog-card--featured .blog-card-media {
+      grid-column: span 7 / span 7;
+      aspect-ratio: auto;
+      min-height: 380px;
+    }
+
+    .blog-card--featured .blog-card-body {
+      grid-column: span 5 / span 5;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-card,
+    .blog-card-media img,
+    .blog-card-title,
+    .blog-card-more svg {
+      transition: none;
+    }
+
+    .blog-card:hover .blog-card-media img,
+    .blog-card:hover .blog-card-more svg {
+      transform: none;
+    }
   }
 </style>

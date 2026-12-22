@@ -12,18 +12,20 @@ const { id } = Astro.params;
 const { master } = Astro.props;
 const meta = seo.master[id] ?? { title: `${master.name} | Rahimoff Nail Studio`, description: master.description };
 const path = `/masters/${id}`;
+const masterImage = master.photo.startsWith("/") ? master.photo : `/${master.photo}`;
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Person",
     name: master.name,
     jobTitle: master.role,
+    image: new URL(masterImage, Astro.site).href,
     worksFor: { "@type": "BeautySalon", name: "Rahimoff Nail Studio" },
     url: new URL(path, Astro.site).href,
   },
 ];
 ---
 
-<BaseLayout {...meta} path={path} jsonLd={jsonLd}>
+<BaseLayout {...meta} path={path} ogImage={masterImage} jsonLd={jsonLd}>
   <Master client:load pathname={path} params={{ id }} />
 </BaseLayout>

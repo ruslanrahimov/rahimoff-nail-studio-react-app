@@ -120,10 +120,10 @@ const SalonRules = () => {
       number: "11",
       title: "İletişim Bilgileri",
       items: [
-        "Adres: Atatürk Mah. Ertuğrul Gazi Sk. Metropol İstanbul Sitesi A1 Blok Kat 4, 34758",
+        "Adres: İstiklal Mah. 101. Cd. No:90/4, Merkez / Isparta",
         "Telefon / WhatsApp: +90 506 055 21 37",
-        "Instagram: @rahimoff.nail.studio",
-        "E-posta: info@rahimoff.com",
+        "Instagram: @rahimoffnailstudio",
+        "E-posta: rahimoff.tm@gmail.com",
       ],
     },
   ];
@@ -137,7 +137,7 @@ const SalonRules = () => {
             title="Rahimoff Nail Studio Ziyaret Kuralları"
           />
           <p className="salon-rules-intro">
-            Rahimoff Nail Studio'da sizlere en iyi hizmeti sunabilmek ve konforlu bir deneyim
+            Rahimoff Nail Studio&apos;da sizlere özenli bir hizmet sunabilmek ve konforlu bir deneyim
             yaşatabilmek için aşağıdaki kuralları belirlemiş bulunmaktayız. Bu kurallara
             uyulması, hem sizin hem de diğer misafirlerimizin memnuniyetini sağlamak açısından
             büyük önem taşımaktadır.

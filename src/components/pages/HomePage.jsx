@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link, useLocation } from "react-router";
-import SectionHeader from "./../SectionHeader.jsx";
 import Values from "./../Values.jsx";
 import Brands from "./../Brands/Brands.jsx";
 import { faqData } from "../../data/faq.js";
@@ -18,7 +17,6 @@ import SectionHeading from "./../SectionHeading/SectionHeading.jsx";
 
 const Home = ({ posts = [] }) => {
         const [currentFAQData, setCurrentFAQData] = useState(faqData);
-        const [goalsInView, setGoalsInView] = useState(false);
         const location = useLocation();
 
         const services = Object.keys(tabContent).map((key, index) => ({
@@ -31,29 +29,10 @@ const Home = ({ posts = [] }) => {
         // Create refs for each section
         const portfolioRef = useRef(null);
         const servicesPreviewRef = useRef(null);
-        const goalsRef = useRef(null);
         const brandsRef = useRef(null);
         const brandsInnerRef = useRef(null);
         const faqRef = useRef(null);
         const faqListRef = useRef(null);
-
-        useEffect(() => {
-                if (!goalsRef.current) return;
-
-                const observer = new IntersectionObserver(
-                        ([entry]) => {
-                                if (entry.isIntersecting) {
-                                        setGoalsInView(true);
-                                        observer.disconnect();
-                                }
-                        },
-                        { rootMargin: "-100px 0px" },
-                );
-
-                observer.observe(goalsRef.current);
-
-                return () => observer.disconnect();
-        }, []);
 
         useEffect(() => {
                 gsap.registerPlugin(ScrollTrigger);
@@ -215,13 +194,13 @@ const Home = ({ posts = [] }) => {
                                 <PortfolioCascade data={portfolioCascadeData} />
                         </section>
                         <About />
-                        <section ref={goalsRef} className="goals bg-[#fcfbf7] pt-[40px] pb-[60px] px-[30px] max-md:pt-[30px] max-md:pb-[40px] max-md:px-[20px]">
+                        <section className="goals bg-[#fcfbf7] pt-[40px] pb-[60px] px-[30px] max-md:pt-[30px] max-md:pb-[40px] max-md:px-[20px]">
                                 <div className="max-w-[1140px] mx-auto">
                                         <SectionHeading
                                                 label="VALUES"
-                                                title="Diğerlerimiz"
+                                                title="Değerlerimiz"
                                         />
-                                        <Values inView={goalsInView} />
+                                        <Values />
                                 </div>
                         </section>
                         <section ref={brandsRef} className="brands py-[60px] px-[30px] max-md:py-[40px] max-md:px-[20px]">

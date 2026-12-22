@@ -18,7 +18,7 @@ export default [
         sourceType: "module",
       },
     },
-    settings: { react: { version: "18.3" } },
+    settings: { react: { version: "19.0" } },
     plugins: {
       react,
       "react-hooks": reactHooks,
@@ -32,6 +32,12 @@ export default [
       "react/jsx-no-target-blank": "off",
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
       "react/prop-types": 0,
+    },
+  },
+  {
+    files: ["src/islands/**/*.{js,jsx}", "src/lib/router.jsx"],
+    rules: {
+      "react-refresh/only-export-components": "off",
     },
   },
   prettierConfig,

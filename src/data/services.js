@@ -129,7 +129,7 @@ export const tabContent = {
                                 description: "Yapay tırnak ucu (tips) ile yapılan uzatma işlemi.",
                                 price: 1100,
                                 duration: "2 saat ortalama",
-                                photo: baseUrl + "services/protez.webp",
+                                photo: baseUrl + "services/tips.webp",
                                 details: {
                                         summary:
                                                 "Doğal tırnağın ucuna yapay tırnak ucu (tips) yapıştırılıp jel ile sabitlenerek yapılan hızlı uzatma işlemi.",

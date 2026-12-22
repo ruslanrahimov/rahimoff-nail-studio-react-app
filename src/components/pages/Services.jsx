@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { NavLink } from "react-router";
 import { tabContent } from "../../data/services.js";
 import SectionHeading from "./../SectionHeading/SectionHeading.jsx";
 import ServiceCard from "./../ServiceCard/ServiceCard.jsx";
 import ServiceDetailPanel from "./../ServiceDetailPanel/ServiceDetailPanel.jsx";
 import ServiceCategorySheet from "./../ServiceCategorySheet/ServiceCategorySheet.jsx";
+import ServiceQuiz from "./../ServiceQuiz/ServiceQuiz.jsx";
 
 const WA_NUMBER = "905060552137";
 
@@ -13,9 +15,6 @@ const buildWaLink = (msg) => `https://wa.me/${WA_NUMBER}?text=${encodeURICompone
 
 const getBookHref = (service) =>
 	buildWaLink(`Merhaba! ${service.name} için randevu almak istiyorum.`);
-
-const getPriceHref = (service) =>
-	buildWaLink(`Merhaba! ${service.name} için fiyat bilgisi almak istiyorum.`);
 
 const GENERAL_BOOK_HREF = buildWaLink("Merhaba! Randevu almak istiyorum.");
 
@@ -179,6 +178,11 @@ const Services = () => {
 					<SectionHeading label="SERVICES" title="Hizmetlerimiz" />
 				</div>
 
+				<ServiceQuiz
+					getBookHref={getBookHref}
+					onOpenDetail={setOpenServiceId}
+				/>
+
 				{/* Filtreler */}
 				<div className="relative">
 					<div
@@ -243,7 +247,6 @@ const Services = () => {
 							categoryLabel={service.categoryLabel}
 							categoryImage={service.categoryImage}
 							getBookHref={getBookHref}
-							getPriceHref={getPriceHref}
 							onOpenDetail={setOpenServiceId}
 						/>
 					))}
@@ -258,7 +261,14 @@ const Services = () => {
 						className="text-[12px] font-normal text-[#666] leading-[1.6] max-md:text-[11px]"
 						style={{ fontFamily: "Manrope, sans-serif" }}
 					>
-						Uygulama detayları ve güncel hizmet bedelleri, tırnak yapınız ve seçilen tasarıma göre değişiklik gösterebilir. Detaylı bilgi ve randevu için bizimle WhatsApp üzerinden iletişime geçebilirsiniz.
+						Fiyatlar uzmana göre değişiklik gösterebilir. Detaylı bilgi almak için{" "}
+						<NavLink
+							to="/masters"
+							className="text-[#5a4a3a] underline hover:text-[#2e2e2e] transition-colors duration-300"
+						>
+							lütfen uzman seçiniz
+						</NavLink>
+						.
 					</p>
 				</div>
 			</div>
@@ -297,7 +307,6 @@ const Services = () => {
 				<ServiceDetailPanel
 					service={openService}
 					getBookHref={getBookHref}
-							getPriceHref={getPriceHref}
 					onClose={() => setOpenServiceId(null)}
 				/>
 			)}

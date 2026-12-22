@@ -4,12 +4,23 @@ import { getMasterServicesByCategory } from "../utils/getMasterServicesByCategor
 import DurationBadge from "./DurationBadge.jsx";
 import "./MasterPriceListTabs.css";
 
-const MasterPriceListTabs = ({ masterId }) => {
+const WA_NUMBER = "905060552137";
+
+const MasterPriceListTabs = ({ masterId, masterName }) => {
   const categories = getMasterServicesByCategory(masterId);
   const keys = Object.keys(categories);
 
   const [active, setActive] = useState(keys[0]);
   const [isOpen, setIsOpen] = useState(false);
+
+  if (keys.length === 0) return null;
+
+  const getServiceWaHref = (serviceName) => {
+    const target = masterName ? `${masterName} ile ${serviceName}` : serviceName;
+    return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+      `Merhaba! ${target} için randevu ve fiyat bilgisi almak istiyorum.`
+    )}`;
+  };
 
   return (
     <div className="price-tabs-section">
@@ -18,7 +29,9 @@ const MasterPriceListTabs = ({ masterId }) => {
       {/* MOBILE: CUSTOM DROPDOWN */}
       <div className="price-tabs-dropdown md:hidden">
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
           className="price-tabs-dropdown-button"
         >
           <span>{tabContent[active].title}</span>
@@ -85,6 +98,14 @@ const MasterPriceListTabs = ({ masterId }) => {
                 )}
               </div>
 
+              <a
+                href={getServiceWaHref(service.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="price-item-book"
+              >
+                Randevu Al <span aria-hidden="true">↗</span>
+              </a>
             </div>
           ))}
         </div>

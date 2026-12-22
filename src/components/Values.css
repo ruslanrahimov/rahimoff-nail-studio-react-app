@@ -1,0 +1,210 @@
+.values-container {
+  position: relative;
+  margin-bottom: 80px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.value-card-wrapper {
+  position: relative;
+  perspective: 1200px;
+  will-change: transform, opacity;
+}
+
+.value-card {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #0a0a0a;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.12),
+    0 16px 48px rgba(0, 0, 0, 0.18);
+  transition: box-shadow 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.value-card:hover {
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.16),
+    0 24px 64px rgba(0, 0, 0, 0.22);
+}
+
+.value-card__image-container {
+  position: absolute;
+  inset: -8%;
+  overflow: hidden;
+  transform: scale(1.15);
+}
+
+.value-card__image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.value-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.3) 0%,
+    rgba(10, 10, 10, 0.5) 40%,
+    rgba(10, 10, 10, 0.85) 75%,
+    rgba(10, 10, 10, 0.95) 100%
+  );
+}
+
+.value-card__content {
+  position: relative;
+  height: 100%;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 2;
+}
+
+.value-card__number {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.1);
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  letter-spacing: -0.02em;
+}
+
+.value-card__title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.value-card__text {
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 100%;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.value-card__accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 180px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.4) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  z-index: 3;
+}
+
+@media (max-width: 1200px) {
+  .values-grid {
+    gap: 18px;
+  }
+
+  .value-card {
+    height: 380px;
+  }
+
+  .value-card__title {
+    font-size: 28px;
+  }
+
+  .value-card__text {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .values-container {
+    margin-bottom: 60px;
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .value-card {
+    height: 340px;
+  }
+
+  .value-card__content {
+    padding: 28px 24px;
+  }
+
+  .value-card__number {
+    font-size: 48px;
+    top: 20px;
+    right: 20px;
+  }
+
+  .value-card__title {
+    font-size: 24px;
+  }
+
+  .value-card__text {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 768px) {
+  .values-container {
+    margin-bottom: 40px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .value-card {
+    height: 420px;
+  }
+
+  .value-card__content {
+    padding: 32px 28px;
+  }
+
+  .value-card__number {
+    font-size: 52px;
+  }
+
+  .value-card__title {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .value-card__text {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .value-card__accent {
+    width: 120px;
+  }
+}

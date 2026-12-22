@@ -17,7 +17,7 @@ export const faqData = [
     id: 3,
     question: "Nasıl randevu alabilirim?",
     answer:
-      "Web sitemiz, Instagram hesabımız, telefon veya WhatsApp üzerinden kolayca randevu alabilirsiniz. Online rezervasyon da mevcuttur.",
+      "WhatsApp hattımız, Instagram hesabımız veya telefon üzerinden bize ulaşarak kolayca randevu alabilirsiniz.",
     state: "closed",
   },
   {

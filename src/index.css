@@ -2,10 +2,26 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-raleway: "Raleway", serif;
   --color-burgundy-500: #6c2521;
   --color-burgundy-600: #5a1f1c;
   --color-burgundy-700: #481916;
+  --color-brand-burgundy: #7b2d3e;
+  --color-on-brand-burgundy: #e8ddd0;
+  --color-brand-accent: #6c2521;
+  --color-on-brand-accent: #fcfbf7;
+  --color-brand-stone: #e8e6e2;
+  --color-brand-ivory: #fcfbf7;
+  --color-brand-border: #e6e0d0;
+  --color-brand-border-hover: #d8c9a8;
+  --color-brand-taupe: #6d5a5c;
+  --color-studio-primary: #5e1628;
+  --color-studio-ink: #1b1c1a;
+  --color-studio-muted: #544244;
+  --color-studio-outline: #8a7b6a;
+  --color-studio-container: #f0eeea;
+  --color-studio-container-low: #f5f3ef;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Manrope", sans-serif;
   --color-platinum-50: oklch(0.994 0.001 106.423);
   --color-platinum-100: oklch(0.985 0.001 106.423);
   --color-platinum-200: oklch(0.97 0.003 84.559);
@@ -110,12 +126,28 @@ h6 {
   text-wrap: balance;
 }
 
-#root {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  width: 100%;
-  min-height: 100%;
-  isolation: isolate;
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: #6c2521;
+  color: #fcfbf7;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #fcfbf7;
+  outline-offset: 2px;
 }
 
 @keyframes fadeIn {
